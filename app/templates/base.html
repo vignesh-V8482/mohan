@@ -1,0 +1,258 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{% block title %}GRID{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/murali.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vignesh.css' %}">
+    <link rel="icon" href="{% static 'assets/logo.ico' %}" type="image/x-icon">
+    <script>
+         tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    obsidian: '#020617',
+                    midnight: '#0F172A',
+                    abyssal: '#1B2632',
+                    slateDark: '#1E293B',
+                    slateMid: '#334155',
+                    blueFantastic: '#2C3B4D',
+                    
+                    flame: '#FFB162',
+                    trouble: '#A35139',
+                    gold: '#F59E0B',
+                    champagne: '#FBBF24',
+                    
+                    palladian: '#EEE9DF',
+                    ivory: '#F8FAFC',
+                    pearl: '#CBD5E1',
+                    oatmeal: '#C9C1B1',
+                }
+            }
+        }
+    }
+    </script>
+    </head>
+    <body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+    <a href="{% url 'contact' %}" class="mail-floats">
+        <i class="fa-solid fa-envelope"></i>
+    </a>
+    <!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-smooth py-4">
+    <div class="max-w-[1300px] mx-auto px-6 flex justify-between items-center">
+        
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="flex items-center gap-2 relative z-50">
+            <div class="w-10 h-10 bg-slateDark border border-flame/30 rounded-full flex items-center justify-center overflow-hidden">
+                <!-- Updated Image Tag -->
+                <img src="{% static 'assets/logo.ico' %}" alt="GridDezign Logo" class="w-10 h-10 object-contain">
+            </div>
+            <span class="text-2xl font-extrabold tracking-wide text-palladian">
+                Grid<span class="text-flame">Dezign</span>
+            </span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <ul class="hidden md:flex items-center gap-10">
+            <li><a href="{% url 'home' %}" class="nav-link text-sm font-medium uppercase tracking-wider text-ivory/70 hover:text-ivory transition-colors">Home</a></li>
+            <li><a href="{% url 'about' %}" class="nav-link text-sm font-medium uppercase tracking-wider text-ivory/70 hover:text-ivory transition-colors">About</a></li>
+            
+            <!-- Services Dropdown -->
+            <li class="services-dropdown">
+                <div class="flex items-center gap-1 cursor-pointer py-4">
+                    <a href="{% url 'services' %}" class="nav-link text-sm font-medium uppercase tracking-wider text-ivory/70 hover:text-ivory transition-colors">Services</a>
+                    <i class="fas fa-caret-down dropdown-arrow text-pearl transition-transform duration-300 group-hover:rotate-180"></i>
+                </div>
+                
+                <!-- Dropdown Menu - Aligned left with original style -->
+                <ul class="services-menu absolute top-full left-0 mt-0 opacity-0 invisible border border-gold/50 backdrop-blur-xl group-hover:opacity-100 group-hover:visible transition-all duration-300 w-56 z-50 py-2">
+                    <!-- Invisible bridge to prevent hover gap -->
+                    <li class="h-1 w-full"></li>
+                    
+                        <a href="{% url 'graphical_design' %}" class="block px-4 py-3 text-sm text-pearl/80 hover:text-flame hover:bg-midnight/50 rounded-lg mx-2 transition-all">
+                            Graphic Design
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'animation' %}" class="block px-4 py-3 text-sm text-pearl/80 hover:text-flame hover:bg-midnight/50 rounded-lg mx-2 transition-all">
+                            UI & UX Design
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li><a href="{% url 'contact' %}" class="nav-link text-sm font-medium uppercase tracking-wider text-ivory/70 hover:text-ivory transition-colors">Contact</a></li>
+            
+            <li>
+                <a href="{% url 'contest_page' %}" class="bg-gradient-to-r from-flame via-gold to-trouble px-6 py-2.5 rounded-full font-bold text-sm text-obsidian hover:shadow-lg hover:shadow-flame/40 hover:-translate-y-0.5 transition-all duration-300 border border-champagne/20">
+                    Register Now
+                </a>
+            </li>
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-ivory text-2xl p-2 hover:text-flame transition-colors z-50">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div id="mobile-menu" class="fixed inset-0 w-full h-screen bg-midnight/98 backdrop-blur-3xl z-50 md:hidden">
+    
+    <!-- Close Button -->
+    <button id="close-menu-btn" class="absolute top-5 right-6 w-12 h-12 bg-slateDark/50 border border-slateMid rounded-full flex items-center justify-center text-ivory text-xl hover:text-flame hover:bg-flame/10 hover:border-flame/30 hover:rotate-90 transition-all duration-300 z-50">
+        <i class="fas fa-times"></i>
+    </button>
+
+    <!-- Mobile Menu Content -->
+    <div class="flex flex-col items-center justify-center h-full gap-8 px-6">
+        
+        <!-- Home -->
+        <a href="{% url 'home' %}" class="mobile-nav-item text-2xl font-bold text-ivory/75 hover:text-flame hover:scale-105 transition-all">
+            Home
+        </a>
+
+        <!-- About -->
+        <a href="{% url 'about' %}" class="mobile-nav-item text-2xl font-bold text-ivory/75 hover:text-flame hover:scale-105 transition-all">
+            About
+        </a>
+
+        <!-- Services with Dropdown -->
+        <div class="mobile-nav-item w-full max-w-xs">
+            <button onclick="toggleMobileServices()" class="flex items-center justify-center gap-2 w-full text-2xl font-bold text-ivory/75 hover:text-flame transition-all">
+                <a href="{% url 'services' %}">Services</a>
+                <i id="mobile-services-arrow" class="fas fa-caret-down mobile-services-arrow text-2xl"></i>
+            </button>
+            
+            <!-- Mobile Submenu -->
+            <div id="mobile-services-content" class="mobile-services-content mt-4 space-y-3">
+                <a href="{% url 'graphical_design' %}" class="block py-3 px-4 bg-slateDark/50 border border-slateMid rounded-xl text-ivory/80 hover:text-flame hover:bg-slateDark transition-all text-center text-lg">
+                    Graphic Design
+                </a>
+                <a href="{% url 'animation' %}" class="block py-3 px-4 bg-slateDark/50 border border-slateMid rounded-xl text-ivory/80 hover:text-flame hover:bg-slateDark transition-all text-center text-lg">
+                    UI & UX Design
+                </a>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <a href="{% url 'contact' %}" class="mobile-nav-item text-2xl font-bold text-ivory/75 hover:text-flame hover:scale-105 transition-all">
+            Contact
+        </a>
+
+        <!-- Register Button -->
+        <a href="{% url 'contest_page' %}" class="mobile-nav-item mt-4 bg-gradient-to-r from-flame via-gold to-trouble px-8 py-3 rounded-full font-bold text-lg text-obsidian hover:shadow-lg hover:shadow-flame/50 transition-all">
+            Register Now
+        </a>
+
+    </div>
+</div>
+
+    {% block content %}
+
+    {% endblock %}
+
+    <!-- Footer -->
+    {% include 'footer.html' %}
+    <script src="{% static 'js/murali.js' %}"></script>
+    <script src="{% static 'js/vignesh.js' %}"></script>
+    <script>
+    const SEND_CONTACT_URL = "{% url 'contact' %}";
+
+/* ══════════════ NAVBAR CONTROLLER ══════════════════════════════════════════ */
+// DOM Elements
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileServicesContent = document.getElementById('mobile-services-content');
+        const mobileServicesArrow = document.getElementById('mobile-services-arrow');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-item a:not([onclick])');
+
+        let isServicesOpen = false;
+
+        // 1. SCROLL EFFECT
+        function handleScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+
+        // 2. MOBILE MENU TOGGLE
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuBtn.classList.add('hidden');
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('hidden');
+            document.body.classList.remove('no-scroll');
+            
+            // Close services accordion
+            setTimeout(() => {
+                if (isServicesOpen) {
+                    toggleMobileServices();
+                }
+            }, 300);
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+
+        // Close when clicking nav links
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // 3. MOBILE SERVICES ACCORDION
+        function toggleMobileServices() {
+            isServicesOpen = !isServicesOpen;
+            
+            if (isServicesOpen) {
+                mobileServicesContent.classList.add('open');
+                mobileServicesArrow.classList.add('open');
+            } else {
+                mobileServicesContent.classList.remove('open');
+                mobileServicesArrow.classList.remove('open');
+            }
+        }
+
+        // 4. CLOSE ON RESIZE
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768 && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+
+        // 5. CLOSE ON ESCAPE
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+
+        // Initialize
+        handleScroll();
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,852 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- CRITICAL: Tailwind CSS Script -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Outfit', 'sans-serif'],
+                },
+                colors: {
+                    primaryDark: '#1B2632',
+                    primaryPink: '#FFB162',
+                    secondaryOrange: '#A35139',
+                    secondaryBlue: '#2C3B4D',
+                    accentGreen: '#10b981',
+                    palladian: '#EEE9DF',
+                    ivory: '#F8FAFC',
+                    gold: '#F59E0B',
+                    flame: '#FFB162',
+                    trouble: '#A35139',
+                    midnight: '#1E293B',
+                    slateMid: '#334155',
+                    obsidian: '#020617',
+                },
+                animation: {
+                    'float': 'float 6s ease-in-out infinite',
+                    'bounce-slow': 'bounce 3s infinite',
+                },
+                keyframes: {
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0)' },
+                        '50%': { transform: 'translateY(-20px)' },
+                    }
+                }
+            }
+        }
+    }
+</script>
+
+<!-- Hero Section -->
+    <section id="gc-home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-primaryDark">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/d88080f92231a5c821970ba4067aee3e722d900c.jpg"
+            alt="Creative Background"
+            class="w-full h-full object-cover opacity-70">
+            <!-- Replace your old commented line with this -->
+             <!-- <div class="absolute inset-0 bg-gradient-to-b from-primaryDark/20 via-primaryDark/20 to-primaryDark"></div> -->
+            <!-- <div class="absolute inset-0" style="background:radial-gradient(ellipse 40% 30% at 50% 52%, rgba(255,177,98,0.08) 0%, transparent 100%),linear-gradient(to bottom, rgba(2,6,23,0.28) 0%, transparent 22%, transparent 68%, rgba(2,6,23,0.58) 100%),radial-gradient(ellipse at 50% 48%, rgba(27,38,50,0.38) 0%, rgba(27,38,50,0.72) 52%, rgba(2,6,23,0.97) 100%);"></div> -->
+        </div>
+
+       <!-- Particles Canvas (ID Changed) -->
+        <canvas id="gc-particles-canvas"></canvas>
+
+        <!-- Content -->
+        <div class="container mx-auto px-4 md:px-6 relative z-10 text-center pt-16 md:pt-20">
+            
+            <!-- Badge -->
+            <div class="inline-block mb-4 px-3 py-1.5 md:px-4 md:py-1 rounded-full border border-flame/50 bg-flame/10 backdrop-blur-sm animate-float">
+                <span class="text-flame font-semibold tracking-wider text-xs md:text-sm uppercase">Rise of Creative Clash</span>
+            </div>
+            
+            <!-- Main Heading -->
+            <h1 class="text-3xl md:text-4xl lg:text-6xl font-extrabold text-palladian mb-4 md:mb-6 leading-tight gc-reveal">
+                GRID Creative Clash
+            </h1>
+            
+            <!-- Sub Heading -->
+            <h2 class="text-xl md:text-2xl lg:text-4xl font-bold text-palladian mb-6 md:mb-8 leading-tight gc-reveal">
+                Logo and Poster <span class="gc-text-gradient">Together on</span> One Creative Stage
+            </h2>
+            
+            <!-- Date & Location Info -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-8 mb-6 md:mb-8 text-palladian/70 gc-reveal">
+                <div class="flex items-center gap-2 bg-palladian/5 px-3 py-2 md:px-4 rounded-full">
+                    <i class="far fa-calendar-alt text-flame text-base md:text-xl"></i>
+                    <span class="text-sm md:text-base font-medium">March 10 - April 12, 2026</span>
+                </div>
+                
+                <div class="hidden md:block w-1 h-1 bg-flame rounded-full"></div>
+                
+                <div class="flex items-center gap-2 bg-palladian/5 px-3 py-2 md:px-4 rounded-full">
+                    <i class="fas fa-globe-americas text-secondaryBlue text-base md:text-xl"></i>
+                    <span class="text-sm md:text-base font-medium">National-Level Online Competition</span>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-sm md:text-xl text-ivory/80 max-w-3xl mx-auto mb-8 md:mb-10 gc-reveal leading-relaxed">
+                India's next generation of creative thinkers begins here. An online national-level logo and poster design competition for students who don't just want to design, but want to <span class="text-flame font-bold">build brands</span>.
+            </p>
+
+            <!-- CTA Button -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center gc-reveal">
+                <button onclick="scrollToSection('gc-about')" 
+                        class="px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-flame to-trouble text-obsidian rounded-full font-bold text-base md:text-lg hover:shadow-[0_0_30px_rgba(255,177,98,0.6)] transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                    Know More About Event
+                    <i class="fas fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 md:bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-palladian/50 cursor-pointer" onclick="scrollToSection('gc-about')">
+            <i class="fas fa-chevron-down text-xl md:text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Event Section -->
+    <section id="gc-about" class="py-24 bg-gray-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primaryPink/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondaryBlue/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <!-- Image Side -->
+                <div class="w-full md:w-1/2 gc-reveal">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primaryPink to-secondaryOrange rounded-2xl opacity-30 blur-lg"></div>
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.rit.edu/4e80b92682c23bed1d020bb46db22aa3d130c0d0.jpg" 
+                             alt="Designer Working" 
+                             class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px] transform hover:scale-[1.02] transition-transform duration-500">
+                        
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-xl max-w-xs hidden md:block animate-float">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-accentGreen/20 rounded-full flex items-center justify-center text-emerald-600">
+                                    <i class="fas fa-briefcase text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Top 20 Performers</p>
+                                    <p class="text-2xl font-bold text-primaryDark">3-Month Internship</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="w-full md:w-1/2 gc-reveal">
+                    <h4 class="text-primaryPink font-bold uppercase tracking-widest mb-2">About The Event</h4>
+                    <h2 class="text-4xl md:text-5xl font-bold text-primaryDark mb-6 leading-tight drop-shadow-sm">Discover, Test & Elevate Your Creative Talent</h2>
+                    <p class="text-gray-700 text-lg mb-6 leading-relaxed font-medium">
+                        GRID Creative Clash is the official annual design competition created to discover, test, and elevate emerging creative talent across schools and colleges. This is not just a contest—this is a creative clash.
+                    </p>
+                    <p class="text-gray-700 text-lg mb-8 leading-relaxed font-medium">
+                        Unlike casual online contests, this is structured like a real-world branding project. Participants will design for a fictional brand, giving them complete creative freedom while demanding strategic thinking, brand logic, and visual impact.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-10 h-10 rounded-lg bg-primaryPink/10 flex items-center justify-center text-primaryPink flex-shrink-0">
+                                <i class="fas fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-primaryDark drop-shadow-sm">Logo Design</h5>
+                                <p class="text-sm text-gray-600">Build brand identity systems</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-10 h-10 rounded-lg bg-secondaryBlue/10 flex items-center justify-center text-secondaryBlue flex-shrink-0">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-primaryDark drop-shadow-sm">Poster Design</h5>
+                                <p class="text-sm text-gray-600">Visual storytelling mastery</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="scrollToSection('gc-features')" 
+                            class="text-primaryPink font-bold hover:text-secondaryOrange transition-colors flex items-center gap-2 group">
+                        Explore Event Features 
+                        <i class="fas fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Features Section -->
+    <section id="gc-features" class="py-24 bg-primaryDark relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gc-reveal">
+                <h4 class="text-secondaryOrange font-bold uppercase tracking-widest mb-2">Why Join Us</h4>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Event Features & Benefits</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">More than a competition—this is your gateway into the branding industry.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="gc-feature-card gc-glass-effect p-8 rounded-2xl gc-reveal group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primaryPink to-purple-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Real Branding Experience</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Design for a fictional brand—simulating real client-based creative work with complete creative freedom.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="gc-feature-card gc-glass-effect p-8 rounded-2xl gc-reveal group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-secondaryOrange to-red-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Assured Internship</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Top 20 performers receive a 3-Month Assured Internship at GRID Dezign (Remote, Flexible).</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="gc-feature-card gc-glass-effect p-8 rounded-2xl gc-reveal group" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-secondaryBlue to-cyan-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Freelance Opportunities</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Outstanding performers may receive opportunities to collaborate on live client projects.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="gc-feature-card gc-glass-effect p-8 rounded-2xl gc-reveal group" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-accentGreen to-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Digital Certificate</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Every registered participant who submits a valid entry will receive a digital participation certificate.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="gc-feature-card gc-glass-effect p-8 rounded-2xl gc-reveal group" style="transition-delay: 400ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">National Exposure</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Selected works will be featured on GRID Dezign's platforms for national-level creative exposure.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="gc-feature-card gc-glass-effect p-8 rounded-2xl gc-reveal group" style="transition-delay: 500ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Direct Industry Evaluation</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Entries reviewed by the GRID Dezign team through structured evaluation and live online assessment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="gc-schedule" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gc-reveal">
+                <h4 class="text-primaryPink font-bold uppercase tracking-widest mb-2">Timeline</h4>
+                <h2 class="text-4xl md:text-5xl font-bold text-primaryDark mb-4 drop-shadow-sm">Contest Schedule</h2>
+                <p class="text-gray-600 font-medium">Mark your calendars for these important dates.</p>
+            </div>
+
+            <!-- Desktop Timeline -->
+            <div class="hidden md:block relative max-w-5xl mx-auto">
+                <div class="absolute left-1/2 top-0 bottom-0 w-1 gc-timeline-line rounded-full transform -translate-x-1/2"></div>
+                
+                <!-- Item 1 -->
+                <div class="relative flex items-center justify-between mb-20 gc-reveal">
+                    <div class="w-5/12 text-right pr-12">
+                        <h3 class="text-2xl font-bold text-primaryDark mb-2 drop-shadow-sm">Registration Opens</h3>
+                        <p class="text-gray-600 font-medium">Begin your journey. Registration is completely free.</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-14 h-14 bg-primaryPink rounded-full border-4 border-white shadow-xl flex items-center justify-center z-10 hover:scale-110 transition-transform cursor-pointer">
+                        <i class="fas fa-flag text-white text-lg"></i>
+                    </div>
+                    <div class="w-5/12 pl-12">
+                        <div class="inline-block px-4 py-2 bg-pink-100 text-primaryPink rounded-lg font-bold">
+                            March 10, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative flex items-center justify-between mb-20 gc-reveal">
+                    <div class="w-5/12 text-right pr-12">
+                        <div class="inline-block px-4 py-2 bg-orange-100 text-secondaryOrange rounded-lg font-bold">
+                            March 15, 2026
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-14 h-14 bg-secondaryOrange rounded-full border-4 border-white shadow-xl flex items-center justify-center z-10 hover:scale-110 transition-transform cursor-pointer">
+                        <i class="fas fa-door-closed text-white text-lg"></i>
+                    </div>
+                    <div class="w-5/12 pl-12">
+                        <h3 class="text-2xl font-bold text-primaryDark mb-2 drop-shadow-sm">Registration Closes</h3>
+                        <p class="text-gray-600 font-medium">Last day to register. Competition begins immediately after.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative flex items-center justify-between mb-20 gc-reveal">
+                    <div class="w-5/12 text-right pr-12">
+                        <h3 class="text-2xl font-bold text-primaryDark mb-2 drop-shadow-sm">Submission Deadline</h3>
+                        <p class="text-gray-600 font-medium">Upload your logo or poster entries before midnight.</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-14 h-14 bg-secondaryBlue rounded-full border-4 border-white shadow-xl flex items-center justify-center z-10 hover:scale-110 transition-transform cursor-pointer">
+                        <i class="fas fa-cloud-upload-alt text-white text-lg"></i>
+                    </div>
+                    <div class="w-5/12 pl-12">
+                        <div class="inline-block px-4 py-2 bg-blue-100 text-secondaryBlue rounded-lg font-bold">
+                            March 30, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative flex items-center justify-between gc-reveal">
+                    <div class="w-5/12 text-right pr-12">
+                        <div class="inline-block px-4 py-2 bg-green-100 text-emerald-600 rounded-lg font-bold">
+                            April 11 & 12, 2026
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-14 h-14 bg-accentGreen rounded-full border-4 border-white shadow-xl flex items-center justify-center z-10 hover:scale-110 transition-transform cursor-pointer">
+                        <i class="fas fa-video text-white text-lg"></i>
+                    </div>
+                    <div class="w-5/12 pl-12">
+                        <h3 class="text-2xl font-bold text-primaryDark mb-2 drop-shadow-sm">Final Evaluation</h3>
+                        <p class="text-gray-600 font-medium">Live interaction round via Google Meet (Saturday & Sunday).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Timeline -->
+            <div class="md:hidden relative max-w-lg mx-auto gc-mobile-timeline">
+                <div class="absolute left-7 top-7 bottom-7 w-1 gc-timeline-line rounded-full"></div>
+                
+                <!-- Item 1 -->
+                <div class="relative flex gap-6 mb-12 gc-reveal">
+                    <div class="relative z-10 w-14 h-14 bg-primaryPink rounded-full border-4 border-white shadow-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-flag text-white text-lg"></i>
+                    </div>
+                    <div class="flex-1 pt-2">
+                        <h3 class="text-xl font-bold text-primaryDark mb-1 drop-shadow-sm">Registration Opens</h3>
+                        <p class="text-gray-600 text-sm mb-3 font-medium">Begin your journey. Registration is completely free.</p>
+                        <div class="inline-block px-3 py-1.5 bg-pink-100 text-primaryPink rounded-lg font-bold text-sm">
+                            March 10, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative flex gap-6 mb-12 gc-reveal">
+                    <div class="relative z-10 w-14 h-14 bg-secondaryOrange rounded-full border-4 border-white shadow-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-door-closed text-white text-lg"></i>
+                    </div>
+                    <div class="flex-1 pt-2">
+                        <h3 class="text-xl font-bold text-primaryDark mb-1 drop-shadow-sm">Registration Closes</h3>
+                        <p class="text-gray-600 text-sm mb-3 font-medium">Last day to register. Competition begins immediately after.</p>
+                        <div class="inline-block px-3 py-1.5 bg-orange-100 text-secondaryOrange rounded-lg font-bold text-sm">
+                            March 15, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative flex gap-6 mb-12 gc-reveal">
+                    <div class="relative z-10 w-14 h-14 bg-secondaryBlue rounded-full border-4 border-white shadow-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-cloud-upload-alt text-white text-lg"></i>
+                    </div>
+                    <div class="flex-1 pt-2">
+                        <h3 class="text-xl font-bold text-primaryDark mb-1 drop-shadow-sm">Submission Deadline</h3>
+                        <p class="text-gray-600 text-sm mb-3 font-medium">Upload your logo or poster entries before midnight.</p>
+                        <div class="inline-block px-3 py-1.5 bg-blue-100 text-secondaryBlue rounded-lg font-bold text-sm">
+                            March 30, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative flex gap-6 gc-reveal">
+                    <div class="relative z-10 w-14 h-14 bg-accentGreen rounded-full border-4 border-white shadow-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-video text-white text-lg"></i>
+                    </div>
+                    <div class="flex-1 pt-2">
+                        <h3 class="text-xl font-bold text-primaryDark mb-1 drop-shadow-sm">Final Evaluation</h3>
+                        <p class="text-gray-600 text-sm mb-3 font-medium">Live interaction round via Google Meet (Saturday & Sunday).</p>
+                        <div class="inline-block px-3 py-1.5 bg-green-100 text-emerald-600 rounded-lg font-bold text-sm">
+                            April 11 & 12, 2026
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competition Structure Section -->
+    <section id="gc-structure" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gc-reveal">
+                <h4 class="text-primaryPink font-bold uppercase tracking-widest mb-2">Competition Structure</h4>
+                <h2 class="text-4xl md:text-5xl font-bold text-primaryDark mb-4 drop-shadow-sm">Categories & Guidelines</h2>
+                <p class="text-gray-600 font-medium">Choose your battlefield. One entry per participant.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <!-- Logo Design -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden gc-reveal hover:shadow-2xl transition-shadow">
+                    <div class="h-2 bg-gradient-to-r from-primaryPink to-secondaryOrange"></div>
+                    <div class="p-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center text-primaryPink text-3xl">
+                                <i class="fas fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-primaryDark drop-shadow-sm">Logo Design</h3>
+                                <p class="text-primaryPink font-semibold">5 Winners</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 font-medium">Create a distinctive brand mark for the fictional brand. Focus on versatility, memorability, and strategic brand thinking.</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-accentGreen"></i> Vector or raster formats accepted</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-accentGreen"></i> Must work in monochrome</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-accentGreen"></i> Include brand rationale</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Poster Design -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden gc-reveal hover:shadow-2xl transition-shadow" style="transition-delay: 100ms;">
+                    <div class="h-2 bg-gradient-to-r from-secondaryBlue to-accentGreen"></div>
+                    <div class="p-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-secondaryBlue text-3xl">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-primaryDark drop-shadow-sm">Poster Design</h3>
+                                <p class="text-secondaryBlue font-semibold">5 Winners</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 font-medium">Design compelling visual communication that tells the brand's story. Focus on hierarchy, typography, and visual impact.</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-accentGreen"></i> Print-ready resolution</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-accentGreen"></i> Open format size</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-accentGreen"></i> Creative concept explanation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submission Guidelines -->
+            <div class="bg-primaryDark rounded-3xl p-10 text-white gc-reveal">
+                <h3 class="text-2xl font-bold mb-8 text-center">Submission Guidelines</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center group cursor-pointer">
+                        <div class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primaryPink text-2xl group-hover:bg-primaryPink group-hover:text-white transition-all">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Formats</h4>
+                        <p class="text-gray-300 text-sm">PNG / JPG / PDF / AI / PSD</p>
+                    </div>
+                    <div class="text-center group cursor-pointer">
+                        <div class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4 text-secondaryOrange text-2xl group-hover:bg-secondaryOrange group-hover:text-white transition-all">
+                            <i class="fas fa-expand"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Size</h4>
+                        <p class="text-gray-300 text-sm">Open format</p>
+                    </div>
+                    <div class="text-center group cursor-pointer">
+                        <div class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4 text-accentGreen text-2xl group-hover:bg-accentGreen group-hover:text-white transition-all">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Tools Allowed</h4>
+                        <p class="text-gray-300 text-sm">Photoshop, Illustrator, Affinity, Canva</p>
+                    </div>
+                    <div class="text-center group cursor-pointer">
+                        <div class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4 text-red-500 text-2xl group-hover:bg-red-500 group-hover:text-white transition-all">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">AI Policy</h4>
+                        <p class="text-gray-300 text-sm">AI-generated designs strictly not allowed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Participate -->
+    <section id="gc-participate" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gc-reveal">
+                <h4 class="text-primaryPink font-bold uppercase tracking-widest mb-2">Getting Started</h4>
+                <h2 class="text-4xl md:text-5xl font-bold text-primaryDark mb-4 drop-shadow-sm">How to Participate</h2>
+                <p class="text-gray-600 font-medium">Five simple steps to showcase your creativity.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <!-- Steps 1-5 -->
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all relative gc-reveal group hover:-translate-y-2">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-primaryPink text-white rounded-full flex items-center justify-center text-xl font-bold border-4 border-white group-hover:scale-110 transition-transform">1</div>
+                    <div class="mt-6 text-center">
+                        <div class="w-16 h-16 bg-pink-50 text-primaryPink rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-primaryPink group-hover:text-white transition-all">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primaryDark mb-2 drop-shadow-sm">Register</h3>
+                        <p class="text-gray-600 text-sm font-medium">March 10-15, 2026. Completely free.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all relative gc-reveal group hover:-translate-y-2" style="transition-delay: 100ms;">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-secondaryOrange text-white rounded-full flex items-center justify-center text-xl font-bold border-4 border-white group-hover:scale-110 transition-transform">2</div>
+                    <div class="mt-6 text-center">
+                        <div class="w-16 h-16 bg-orange-50 text-secondaryOrange rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-secondaryOrange group-hover:text-white transition-all">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primaryDark mb-2 drop-shadow-sm">Receive Brief</h3>
+                        <p class="text-gray-600 text-sm font-medium">Get the fictional brand brief after registration.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all relative gc-reveal group hover:-translate-y-2" style="transition-delay: 200ms;">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-secondaryBlue text-white rounded-full flex items-center justify-center text-xl font-bold border-4 border-white group-hover:scale-110 transition-transform">3</div>
+                    <div class="mt-6 text-center">
+                        <div class="w-16 h-16 bg-blue-50 text-secondaryBlue rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-secondaryBlue group-hover:text-white transition-all">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primaryDark mb-2 drop-shadow-sm">Design</h3>
+                        <p class="text-gray-600 text-sm font-medium">Create your logo or poster entry.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all relative gc-reveal group hover:-translate-y-2" style="transition-delay: 300ms;">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center text-xl font-bold border-4 border-white group-hover:scale-110 transition-transform">4</div>
+                    <div class="mt-6 text-center">
+                        <div class="w-16 h-16 bg-purple-50 text-purple-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primaryDark mb-2 drop-shadow-sm">Submit</h3>
+                        <p class="text-gray-600 text-sm font-medium">Before March 30, 2026 deadline.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all relative gc-reveal group hover:-translate-y-2" style="transition-delay: 400ms;">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-accentGreen text-white rounded-full flex items-center justify-center text-xl font-bold border-4 border-white group-hover:scale-110 transition-transform">5</div>
+                    <div class="mt-6 text-center">
+                        <div class="w-16 h-16 bg-green-50 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-accentGreen group-hover:text-white transition-all">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primaryDark mb-2 drop-shadow-sm">Evaluation</h3>
+                        <p class="text-gray-600 text-sm font-medium">Attend final round if shortlisted.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who Can Participate -->
+    <section id="gc-eligibility" class="py-24 bg-primaryDark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gc-reveal">
+                <h4 class="text-secondaryOrange font-bold uppercase tracking-widest mb-2">Open to All</h4>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Who Can Participate?</h2>
+                <p class="text-gray-300">If you are creative, you are welcome. No restrictions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="gc-glass-effect p-8 rounded-2xl text-center gc-reveal hover:bg-white/10 transition-all cursor-pointer group">
+                    <div class="w-20 h-20 bg-primaryPink/20 rounded-full flex items-center justify-center text-primaryPink text-3xl mx-auto mb-4 group-hover:bg-primaryPink group-hover:text-white transition-all">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">School Students</h3>
+                    <p class="text-gray-300 text-sm">All grades and educational boards welcome</p>
+                </div>
+
+                <div class="gc-glass-effect p-8 rounded-2xl text-center gc-reveal hover:bg-white/10 transition-all cursor-pointer group" style="transition-delay: 100ms;">
+                    <div class="w-20 h-20 bg-secondaryOrange/20 rounded-full flex items-center justify-center text-secondaryOrange text-3xl mx-auto mb-4 group-hover:bg-secondaryOrange group-hover:text-white transition-all">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">College Students</h3>
+                    <p class="text-gray-300 text-sm">Undergraduate and postgraduate students</p>
+                </div>
+
+                <div class="gc-glass-effect p-8 rounded-2xl text-center gc-reveal hover:bg-white/10 transition-all cursor-pointer group" style="transition-delay: 200ms;">
+                    <div class="w-20 h-20 bg-slateMid/20 rounded-full flex items-center justify-center text-slateMid text-3xl mx-auto mb-4 group-hover:bg-slateMid group-hover:text-white transition-all">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Beginners</h3>
+                    <p class="text-gray-300 text-sm">Aspiring designers looking to start their journey</p>
+                </div>
+
+                <div class="gc-glass-effect p-8 rounded-2xl text-center gc-reveal hover:bg-white/10 transition-all cursor-pointer group" style="transition-delay: 300ms;">
+                    <div class="w-20 h-20 bg-accentGreen/20 rounded-full flex items-center justify-center text-accentGreen text-3xl mx-auto mb-4 group-hover:bg-accentGreen group-hover:text-white transition-all">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Global Participation</h3>
+                    <p class="text-gray-300 text-sm">Participants from any country can join</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center gc-reveal">
+                <p class="text-white/80 text-lg inline-flex items-center gap-2 bg-white/5 px-6 py-3 rounded-full">
+                    <i class="fas fa-info-circle text-primaryPink"></i>
+                    No age restriction. No experience required.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Section -->
+    <section id="gc-rewards" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gc-reveal">
+                <h4 class="text-primaryPink font-bold uppercase tracking-widest mb-2">Rewards & Recognition</h4>
+                <h2 class="text-4xl md:text-5xl font-bold text-primaryDark mb-4 drop-shadow-sm">What's at Stake?</h2>
+                <p class="text-gray-600 font-medium">More than prizes—this is your career launchpad.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-4 border-primaryPink gc-reveal hover:shadow-xl transition-shadow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-trophy text-primaryPink text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-primaryDark drop-shadow-sm">Top 5 Logo Designers</h3>
+                        </div>
+                        <p class="text-gray-700 font-medium">Primary winners in the Logo Design category receive recognition and priority consideration for internship opportunities.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-4 border-secondaryBlue gc-reveal hover:shadow-xl transition-shadow" style="transition-delay: 100ms;">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-trophy text-secondaryBlue text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-primaryDark drop-shadow-sm">Top 5 Poster Designers</h3>
+                        </div>
+                        <p class="text-gray-700 font-medium">Primary winners in the Poster Design category receive recognition and priority consideration for internship opportunities.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-primaryDark to-purple-900 p-8 rounded-2xl shadow-xl text-white gc-reveal hover:shadow-2xl transition-shadow" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fas fa-star text-yellow-400 text-2xl"></i>
+                        <h3 class="text-2xl font-bold">Top 20 Performers</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-accentGreen mt-1"></i>
+                            <span>3-Month Assured Internship (Remote)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-accentGreen mt-1"></i>
+                            <span>Real Project Exposure</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-accentGreen mt-1"></i>
+                            <span>Freelance Opportunities</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-accentGreen mt-1"></i>
+                            <span>Industry Experience</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg text-center gc-reveal hover:shadow-xl transition-shadow">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-full mb-4">
+                    <i class="fas fa-certificate text-primaryPink"></i>
+                    <span class="text-gray-700 font-semibold">All Participants</span>
+                </div>
+                <h3 class="text-2xl font-bold text-primaryDark mb-2 drop-shadow-sm">Digital Participation Certificate</h3>
+                <p class="text-gray-700 font-medium">Every registered participant who submits a valid entry will receive a digital certificate to boost their portfolio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section id="gc-register" class="relative min-h-[800px] flex items-center justify-center overflow-hidden bg-primaryDark">
+        <div class="absolute inset-0 bg-gradient-to-br from-flame/10 via-transparent to-trouble/10"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                
+                <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-palladian/10 backdrop-blur-sm border border-palladian/20 mb-10 gc-reveal">
+                    <span class="w-2 h-2 bg-accentGreen rounded-full animate-pulse"></span>
+                    <span class="text-palladian/90 text-sm font-medium tracking-wider uppercase">Registration Opens March 10, 2026</span>
+                </div>
+
+                <h2 class="text-3xl md:text-5xl lg:text-7xl font-extrabold text-palladian mb-4 tracking-tight gc-reveal">
+                    The Stage is Open
+                </h2>
+                <h2 class="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-8 tracking-tight gc-reveal">
+                    <span class="gc-text-gradient">The Grid is Set</span>
+                </h2>
+
+                <p class="text-lg md:text-xl text-palladian/70 mb-12 max-w-2xl mx-auto leading-relaxed font-light gc-reveal">
+                    If you believe your creativity deserves recognition, this is your moment. Join the next generation of brand builders.
+                </p>
+
+                <div class="mb-10 gc-reveal">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNvSO1WnAWCr711ZsuYaq--KXLjqgCecjzuwSrMJlrOeWONA/viewform?usp=header" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-4 px-10 py-5 bg-palladian text-primaryDark rounded-full font-bold text-lg hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-[0_0_40px_rgba(255,177,98,0.4)] group">
+                        
+                        <i class="fas fa-rocket text-flame text-xl group-hover:animate-bounce"></i>
+                        <span class="text-primaryDark">Register for Contest</span>
+                        <i class="fas fa-arrow-right text-primaryDark/50 group-hover:text-flame group-hover:translate-x-1 transition-all"></i>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-8 md:gap-12 text-palladian/70 text-sm font-medium gc-reveal">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-check-circle text-accentGreen"></i>
+                        <span>Free Registration</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-check-circle text-accentGreen"></i>
+                        <span>No Experience Required</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-check-circle text-accentGreen"></i>
+                        <span>Global Participation</span>
+                    </div>
+                </div>
+
+                <p class="mt-10 text-flame font-medium text-base gc-reveal">
+                    <i class="fas fa-clock mr-2 animate-pulse"></i>
+                    Limited window! Register between March 10-15, 2026
+                </p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth Scroll Function
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Intersection Observer for Reveal Animations
+        // Targeting the new class name .gc-reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.gc-reveal').forEach(el => observer.observe(el));
+
+        // Particle System
+        // Targeting the new ID #gc-particles-canvas
+        const canvas = document.getElementById('gc-particles-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            
+            let width, height;
+            let particles = [];
+            
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                    this.color = Math.random() > 0.5 ? 'rgba(255, 177, 98, 0.5)' : 'rgba(163, 81, 57, 0.3)';
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    if (this.x < 0 || this.x > width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > height) this.speedY *= -1;
+                }
+                
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            function initParticles() {
+                particles = [];
+                const particleCount = Math.min(window.innerWidth / 10, 100);
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+                
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                
+                // Draw connections
+                particles.forEach((a, i) => {
+                    particles.slice(i + 1).forEach(b => {
+                        const dx = a.x - b.x;
+                        const dy = a.y - b.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 150) {
+                            ctx.strokeStyle = `rgba(255, 177, 98, ${0.1 * (1 - distance / 150)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    });
+                });
+                
+                requestAnimationFrame(animateParticles);
+            }
+            
+            window.addEventListener('resize', () => {
+                resize();
+                initParticles();
+            });
+            
+            resize();
+            initParticles();
+            animateParticles();
+        }
+    </script>
+
+    {% endblock %}

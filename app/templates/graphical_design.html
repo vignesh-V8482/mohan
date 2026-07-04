@@ -1,0 +1,595 @@
+{% extends 'base.html' %}
+
+{% block title %}Graphic Design - GRID{% endblock %}
+{% block content %}
+
+<section class="graphical-design" >
+
+    <div class="graphical-design-main">
+        <div class="graphical-content">
+            <h1>Graphic Design</h1>
+            <p>Graphic design is more than visual decoration it is a strategic discipline that shapes how a brand is seen, understood, and remembered. Through the thoughtful use of visual design, color theory, color psychology, typography, layout, and design hierarchy, graphic design creates clarity, emotion, and consistency across every brand touchpoint.Effective graphic design transforms ideas into meaningful visual systems that communicate purpose, build trust, and strengthen brand identity. It ensures that every visual element works together to deliver a clear message and a lasting impression.</p>
+            <p>A graphic designer is a visual strategist who translates brand values and business goals into cohesive visual experiences. Beyond aesthetics, a designer understands how colors influence perception, how hierarchy guides attention, and how visual structure enhances communication. By combining creativity with design principles and strategic thinking, a graphic designer builds identities that are not only visually appealing but also functional, memorable, and aligned with a brand’s vision. The role is to design with intent creating visuals that speak, connect, and endure.</p>
+        </div>
+        <div class="Row-divider"><hr></div>
+    </div>
+
+    {% for category, heads in grouped.items %}
+
+        {% for head in heads %}
+
+             {% if head.main_image %}
+            <div id="{{category}}" class="project-divider"
+                 style="background-image: url('{{ head.main_image.url }}')">
+            {% else %}
+            <div id="{{category}}" class="project-divider"
+                 style="background-color: #333;">
+            {% endif %}
+                <div class="project-header">
+                    <h1>{{ head.title }}</h1>
+                </div>
+            </div>
+
+
+            <div class="project-section">
+                <div class="project-grid">
+
+                    {% for img in head.images.all %}
+                      
+                        <div class="project-card"
+                             data-title="{{ img.project_name }}"
+                             data-description="{{ img.description }}"
+                             data-category="{{ category }}">
+                            {% if img.project_image %}
+                            <img src="{{ img.project_image.url }}"
+                                 alt="{{ img.project_name }}">
+                            {% else %}
+                            <div style="width:100%; height:200px; background-color:#555;"></div>
+                            {% endif %}
+                            <div class="project-overlay">
+                                <div class="project-info">
+                                    <div class="project-title">
+                                        {{ img.project_name }}
+                                    </div>
+
+                                    <div class="project-category">
+                                        {{ category|title }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="view-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+                        
+                </div>
+                <div class="project-actions">
+                    <button class="load-more-btn">Load More <i class="fa-solid fa-angle-down"></i></button>
+                    <button class="close-btn">Close <i class="fa-solid fa-angle-up"></i></button>
+                </div>
+            </div>
+
+        {% endfor %}
+
+    {% endfor %}
+
+</section> 
+
+    <!-- Modal Structure -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <div class="modal-content">
+                <!-- Image Section -->
+                <div class="modal-image-section" id="modalImageSection">
+                    <!-- Counter - Top Left -->
+                    <div class="modal-counter" id="modalCounter">1 / 10</div>
+                    
+                    <!-- Close Button - Top Right -->
+                    <button class="modal-close" onclick="closeModal()">
+                        <i class="fa fa-times" aria-hidden="true"></i>
+                    </button>
+                    
+                    <!-- Navigation Arrows - Middle of Sides -->
+                    <button class="modal-nav prev" id="prevBtn" onclick="previousImage()">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button class="modal-nav next" id="nextBtn" onclick="nextImage()">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <!-- Image -->
+                    <div class="modal-image-wrapper">
+                        <img class="modal-image" id="modalImage" src="" alt="Modal Image">
+                    </div>
+                    
+                    <!-- Modal Info - Bottom -->
+                    <div class="modal-info" id="modalInfo">
+                        <h2 class="modal-title" id="modalTitle"></h2>
+                        <p class="modal-description" id="modalDescription"></p>
+                    </div>
+                    
+                    <!-- Zoom Controls - Bottom Right (Vertical) -->
+                    <div class="modal-zoom-controls">
+                        <button class="zoom-btn" onclick="zoomIn()">+</button>
+                        <button class="zoom-btn" onclick="zoomOut()">−</button>
+                        <button class="zoom-btn" onclick="resetZoom()">⟲</button>
+                    </div>
+                    
+                    <!-- Pan Indicator -->
+                    <div class="pan-indicator" id="panIndicator">Drag to pan</div>
+                    
+                    <!-- Loading -->
+                    <div class="modal-loading" id="modalLoading"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// =============== MODAL FUNCTIONALITY =============== //
+
+// DOM Elements
+const modalOverlay = document.getElementById('modalOverlay');
+const modalImage = document.getElementById('modalImage');
+const modalTitle = document.getElementById('modalTitle');
+const modalDescription = document.getElementById('modalDescription');
+const modalCounter = document.getElementById('modalCounter');
+const modalLoading = document.getElementById('modalLoading');
+const modalInfo = document.getElementById('modalInfo');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const panIndicator = document.getElementById('panIndicator');
+const modalImageSection = document.getElementById('modalImageSection');
+
+// State variables
+let currentProjects = [];
+let currentProjectIndex = 0;
+let currentZoom = 1;
+let translateX = 0;
+let translateY = 0;
+let isDragging = false;
+let startX, startY;
+let lastTranslateX = 0;
+let lastTranslateY = 0;
+
+// =============== PROJECT DATA COLLECTION =============== //
+
+function collectProjects() {
+    const cards = document.querySelectorAll('.project-card');
+    const categories = {};
+    
+    cards.forEach((card, index) => {
+        const category = card.dataset.category || 'other';
+        if (!categories[category]) {
+            categories[category] = [];
+        }
+        
+        const img = card.querySelector('img');
+        categories[category].push({
+            element: card,
+            index: index,
+            title: card.dataset.title || 'Untitled',
+            description: card.dataset.description || 'No description available',
+            image: img ? img.src : '',
+            category: category
+        });
+    });
+    
+    return categories;
+}
+
+const allProjects = collectProjects();
+
+// =============== PROJECT CARD INITIALIZATION =============== //
+
+function initializeProjectCards() {
+    const projectCards = document.querySelectorAll('.project-card');
+    
+    projectCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.preventDefault();
+            const category = card.dataset.category || 'other';
+            currentProjects = allProjects[category] || [];
+            
+            // Find current project index
+            currentProjectIndex = currentProjects.findIndex(p => p.element === card);
+            if (currentProjectIndex === -1) currentProjectIndex = 0;
+            
+            openModal();
+        });
+    });
+}
+
+// =============== MODAL FUNCTIONS =============== //
+
+function openModal() {
+    if (currentProjects.length === 0) return;
+    
+    const project = currentProjects[currentProjectIndex];
+    
+    // Show loading
+    modalLoading.style.display = 'block';
+    
+    // Update modal content
+    modalImage.src = project.image;
+    modalTitle.textContent = project.title;
+    modalDescription.textContent = project.description;
+    
+    // Update counter
+    updateCounter();
+    
+    // Show modal
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Hide loading when image loads
+    modalImage.onload = () => {
+        modalLoading.style.display = 'none';
+        resetZoom();
+    };
+    
+    // Handle image load error
+    modalImage.onerror = () => {
+        modalLoading.style.display = 'none';
+        modalImage.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect fill="%23334155" width="400" height="300"/><text fill="%23EEE9DF" x="50%" y="50%" text-anchor="middle" font-size="20">Image not available</text></svg>';
+    };
+}
+
+function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    resetZoom();
+}
+
+function updateCounter() {
+    modalCounter.textContent = `${currentProjectIndex + 1} / ${currentProjects.length}`;
+}
+
+function previousImage() {
+    if (currentProjectIndex > 0) {
+        currentProjectIndex--;
+        openModal();
+    }
+}
+
+function nextImage() {
+    if (currentProjectIndex < currentProjects.length - 1) {
+        currentProjectIndex++;
+        openModal();
+    }
+}
+
+// =============== ZOOM & PAN FUNCTIONS =============== //
+
+function zoomIn() {
+    if (currentZoom < 3) {
+        currentZoom = Math.min(currentZoom * 1.2, 3);
+        applyTransform();
+        updateUIState();
+        if (currentZoom > 1) {
+            showPanIndicator();
+        }
+    }
+}
+
+function zoomOut() {
+    if (currentZoom > 1) {
+        currentZoom = Math.max(currentZoom / 1.2, 1);
+        applyTransform();
+        updateUIState();
+        if (currentZoom === 1) {
+            resetPan();
+            hidePanIndicator();
+        }
+    }
+}
+
+function resetZoom() {
+    currentZoom = 1;
+    resetPan();
+    applyTransform();
+    updateUIState();
+    hidePanIndicator();
+}
+
+function resetPan() {
+    translateX = 0;
+    translateY = 0;
+    lastTranslateX = 0;
+    lastTranslateY = 0;
+}
+
+function applyTransform() {
+    modalImage.style.transform = `scale(${currentZoom}) translate(${translateX}px, ${translateY}px)`;
+}
+
+function updateUIState() {
+    if (currentZoom > 1) {
+        // Hide all UI elements when zoomed
+        modalInfo.classList.add('hidden');
+        modalCounter.classList.add('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+    } else {
+        // Show all UI elements when not zoomed
+        modalInfo.classList.remove('hidden');
+        modalCounter.classList.remove('hidden');
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+    }
+}
+
+function showPanIndicator() {
+    panIndicator.classList.add('show');
+    setTimeout(() => {
+        panIndicator.classList.remove('show');
+    }, 2000);
+}
+
+function hidePanIndicator() {
+    panIndicator.classList.remove('show');
+}
+
+// =============== MOUSE & TOUCH EVENTS =============== //
+
+// Mouse events for panning
+modalImageSection.addEventListener('mousedown', (e) => {
+    if (currentZoom > 1) {
+        isDragging = true;
+        startX = e.clientX - lastTranslateX;
+        startY = e.clientY - lastTranslateY;
+        modalImageSection.classList.add('dragging');
+    }
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (isDragging && currentZoom > 1) {
+        e.preventDefault();
+        translateX = e.clientX - startX;
+        translateY = e.clientY - startY;
+        applyTransform();
+    }
+});
+
+document.addEventListener('mouseup', () => {
+    if (isDragging) {
+        isDragging = false;
+        lastTranslateX = translateX;
+        lastTranslateY = translateY;
+        modalImageSection.classList.remove('dragging');
+    }
+});
+
+// Touch events for mobile panning
+let touchStartX, touchStartY;
+
+modalImageSection.addEventListener('touchstart', (e) => {
+    if (currentZoom > 1 && e.touches.length === 1) {
+        const touch = e.touches[0];
+        touchStartX = touch.clientX - lastTranslateX;
+        touchStartY = touch.clientY - lastTranslateY;
+        isDragging = true;
+    }
+}, { passive: false });
+
+modalImageSection.addEventListener('touchmove', (e) => {
+    if (isDragging && currentZoom > 1 && e.touches.length === 1) {
+        e.preventDefault();
+        const touch = e.touches[0];
+        translateX = touch.clientX - touchStartX;
+        translateY = touch.clientY - touchStartY;
+        applyTransform();
+    }
+}, { passive: false });
+
+modalImageSection.addEventListener('touchend', () => {
+    if (isDragging) {
+        isDragging = false;
+        lastTranslateX = translateX;
+        lastTranslateY = translateY;
+    }
+});
+
+// Mouse wheel zoom
+modalImageSection.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (e.deltaY < 0) {
+        zoomIn();
+    } else {
+        zoomOut();
+    }
+}, { passive: false });
+
+// Prevent image drag
+modalImage.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+});
+
+// =============== KEYBOARD NAVIGATION =============== //
+
+document.addEventListener('keydown', (e) => {
+    if (!modalOverlay.classList.contains('active')) return;
+
+    switch(e.key) {
+        case 'Escape':
+            closeModal();
+            break;
+        case 'ArrowLeft':
+            if (e.shiftKey || currentZoom === 1) {
+                previousImage();
+            } else if (currentZoom > 1) {
+                translateX += 20;
+                applyTransform();
+            }
+            break;
+        case 'ArrowRight':
+            if (e.shiftKey || currentZoom === 1) {
+                nextImage();
+            } else if (currentZoom > 1) {
+                translateX -= 20;
+                applyTransform();
+            }
+            break;
+        case 'ArrowUp':
+            if (currentZoom > 1) {
+                translateY += 20;
+                applyTransform();
+            }
+            break;
+        case 'ArrowDown':
+            if (currentZoom > 1) {
+                translateY -= 20;
+                applyTransform();
+            }
+            break;
+        case '+':
+        case '=':
+            zoomIn();
+            break;
+        case '-':
+        case '_':
+            zoomOut();
+            break;
+        case '0':
+            resetZoom();
+            break;
+    }
+});
+
+// Click outside to close
+modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+        closeModal();
+    }
+});
+
+// =============== LOAD MORE / CLOSE FUNCTIONALITY =============== //
+
+function initializeLoadMore() {
+    document.querySelectorAll('.project-section').forEach(section => {
+        const cards = Array.from(section.querySelectorAll('.project-card'));
+        const loadBtn = section.querySelector('.load-more-btn');
+        const closeBtn = section.querySelector('.close-btn');
+
+        if (!cards.length || !loadBtn || !closeBtn) {
+            console.log('Missing elements in section:', section);
+            return;
+        }
+
+        let visibleCount = 0;
+
+        // Get batch size based on device
+        function getBatchSize() {
+            const w = window.innerWidth;
+            if (w >= 1024) return 6;      // Laptop: 6 cards
+            if (w >= 768) return 4;        // Tablet: 4 cards
+            return 3;                       // Mobile: 3 cards
+        }
+
+        function updateButtons() {
+            const batch = getBatchSize();
+            // Show close button only if more than initial batch is visible
+            closeBtn.style.display = visibleCount > batch ? 'inline-flex' : 'none';
+            // Show load more button only if there are more cards to show
+            loadBtn.style.display = visibleCount < cards.length ? 'inline-flex' : 'none';
+        }
+
+        function showNext() {
+            const batch = getBatchSize();
+            const previouslyVisible = visibleCount;
+            
+            // Calculate how many more to show
+            const remaining = cards.length - visibleCount;
+            const toShow = Math.min(batch, remaining);
+            
+            if (toShow <= 0) return;
+            
+            // Show next batch of cards
+            for (let i = visibleCount; i < visibleCount + toShow && i < cards.length; i++) {
+                cards[i].style.display = 'block';
+                // Add animation with stagger
+                setTimeout(() => {
+                    cards[i].classList.add('show');
+                }, (i - previouslyVisible) * 100);
+            }
+            
+            visibleCount += toShow;
+            updateButtons();
+        }
+
+        function hideLast() {
+            const batch = getBatchSize();
+            const minBatch = batch; // Minimum cards to keep visible (initial batch)
+            
+            // Calculate how many to hide
+            const excess = visibleCount - minBatch;
+            const toHide = Math.min(batch, excess);
+            
+            if (toHide <= 0) return;
+            
+            // Hide cards from the end
+            for (let i = visibleCount - 1; i >= visibleCount - toHide && i >= 0; i--) {
+                if (cards[i]) {
+                    cards[i].classList.remove('show');
+                    // Delay hiding display:none for animation
+                    setTimeout(() => {
+                        if (!cards[i].classList.contains('show')) {
+                            cards[i].style.display = 'none';
+                        }
+                    }, 300);
+                }
+            }
+            
+            visibleCount -= toHide;
+            updateButtons();
+        }
+
+        // Initial state: show first batch
+        function init() {
+            const batch = getBatchSize();
+            
+            cards.forEach((card, idx) => {
+                if (idx < batch) {
+                    card.style.display = 'block';
+                    setTimeout(() => card.classList.add('show'), idx * 100);
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('show');
+                }
+            });
+            
+            visibleCount = Math.min(batch, cards.length);
+            updateButtons();
+        }
+
+        // Event listeners
+        loadBtn.addEventListener('click', showNext);
+        closeBtn.addEventListener('click', hideLast);
+        
+        // Re-check on resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                updateButtons();
+            }, 250);
+        });
+
+        // Start
+        init();
+    });
+}
+
+// =============== INITIALIZATION =============== //
+
+document.addEventListener('DOMContentLoaded', () => {
+    initializeProjectCards();
+    initializeLoadMore();
+});
+</script>
+
+    {% endblock %}

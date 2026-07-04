@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+    <div class="about-container">
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- HERO TITLE -->
+    <section class="about-hero">
+        <h1>Who We Are</h1>
+        <p>Designing Identity. Delivering Impact.</p>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section class="about-section">
+
+    <img class="about-image"
+        src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+        alt="Creative Team">
+
+    <p>
+        At GRID, we are more than just a design studio — we are strategic thinkers,
+        visual architects, and brand engineers dedicated to transforming ideas into
+        meaningful digital experiences. Founded with a vision to bridge creativity
+        and performance, our team blends design psychology, market research, and
+        modern technology.
+
+        We believe that design is not decoration; it is direction. Every project we
+        undertake begins with deep research and understanding. <br>We analyze audience
+        behavior, brand positioning, industry standards, and long-term scalability
+        before crafting a single visual element.
+
+        Our collaborative workflow encourages innovation and precision. Designers,
+        strategists, and developers work together seamlessly to ensure consistency
+        across branding, digital platforms, and communication materials.
+
+        <br>Whether it is a startup finding its voice or an established brand seeking
+        transformation, GRID stands as a creative partner committed to excellence,
+        integrity, and innovation.
+
+        Our collaborative workflow encourages innovation and precision. Designers,
+        strategists, and developers work together seamlessly to ensure consistency
+        across branding, digital platforms, and communication materials.<br>
+
+        We believe that design is not decoration; it is direction. Every project we
+        undertake begins with deep research and understanding. We analyze audience
+        behavior, brand positioning, industry standards, and long-term scalability
+        before crafting a single visual element.
+
+        Whether it is a startup finding its voice or an established brand seeking
+        transformation, GRID stands as a creative partner committed to excellence,
+        integrity, and innovation.
+    </p>
+
+    </section>
+
+ <!-- SECTION 2 -->
+ <section class="about-section alt">
+  <div class="about-grid">
+
+    <div class="about-content">
+      <h2 class="philosophy">Our Philosophy</h2>
+      <p>
+        We believe great design begins with clarity. In a world filled with noise,
+        complexity, and fast-changing trends, simplicity becomes power. Our philosophy
+        centers around intentional design — every color, typography choice, layout,
+        and interaction must serve a purpose. We avoid unnecessary complexity and
+        instead focus on crafting systems that communicate clearly and efficiently.
+        <br><br>
+        Sustainability, scalability, and strategic thinking guide every decision we
+        make. We understand that a brand is not just a logo — it is an ecosystem of
+        experiences. From digital interfaces to printed materials, every touchpoint
+        must feel cohesive and purposeful.
+        <br><br>
+        <!-- Our mission is to empower businesses with designs that elevate perception,
+        strengthen identity, and create lasting impressions. By combining analytical
+        thinking with artistic creativity, we build solutions that are visually
+        compelling and commercially effective. -->
+      </p>
+    </div>
+
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978" alt="Creative Workspace">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ACHIEVEMENTS SECTION -->
+    <section class="achievements">
+        <h2>Achievements</h2>
+        <div class="achievement-stats">
+            <div class="stat">
+                <h3>50+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat">
+                <h3>30+</h3>
+                <p>Clients Served</p>
+            </div>
+            <div class="stat">
+                <h3>5+</h3>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    </div>
+
+    <script>
+        // Optional: Add intersection observer for reveal animation
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat').forEach((stat, index) => {
+            stat.style.opacity = '0';
+            stat.style.transform = 'translateY(30px)';
+            stat.style.transition = `all 0.6s ease ${index * 0.15}s`;
+            observer.observe(stat);
+        });
+
+        // Animate numbers on scroll
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + '+';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const h3 = entry.target.querySelector('h3');
+                    const value = parseInt(h3.innerText);
+                    animateValue(h3, 0, value, 2000);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+    </script>
+
+{% endblock %}

@@ -1,0 +1,619 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- Home page content goes here -->
+<div class="Containers" style=" background-image: url('{% static 'assets/coolbackgrounds_1.png' %}'); background-size: cover; background-position: center;">
+      <div class="div1" >
+        <div class="overlay"></div>
+        <div id="navbar"></div>
+        <div class="content">
+          <h1>Creative Designer & Art Director</h1>
+          <h3 id="rotating-text">Welcome!</h3>
+          <h2 class="sub1"><span>Design</span> that speaks</h2>
+          <h2 class="sub2"><span>Brands</span> that stay</h2>
+          <button class="btn"><a href="#carousel">View Work</a></button>
+        </div>
+        <a href="Contact.html" class="mail-floats">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+      <div class="carousel">
+        <div class="carousel-title">What we create</div>
+        <div class="list">
+          
+          {% for slide in slides %}
+        <div class="item">
+
+          <img src="{% static slide.image %}" alt="content image" />
+
+          <div class="content">
+            <div class="author">{{ slide.author }}</div>
+            <div class="title">{{ slide.title }}</div>
+            <div class="topic">{{ slide.topic }}</div>
+
+            <div class="des">
+             Lorem ipsum dolor sit amet consectetur adipisicing Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et amet ut soluta, quidem dolores reiciendis! Fugit explicabo, repellendus error deleniti voluptas optio a ducimus earum deserunt maxime eaque eos amet!.
+            </div>
+
+            <div class="buttons">
+
+              {% if slide.slug != "ui-ux" %}
+                <a href="{% url 'graphical_design' %}#{{ slide.slug }}" class="seemore">SEE MORE</a>
+                <a href="#" class="seemore seemore-outline">SEE MORE</a>
+              {% else %}
+                <a href="{% url 'animation' %}#{{ slide.slug }}" class="seemore">SEE MORE</a>
+                <a href="#" class="seemore seemore-outline">SEE MORE</a>
+              {% endif %}
+
+            </div>
+
+          </div>
+        </div>
+{% endfor %}
+         
+          
+        </div>
+        <div class="thumbnail">
+         
+          
+          {% for slide in slides1 %}
+      <div class="titem" data-index="{{ forloop.counter0 }}">
+
+        <img src="{% static slide.image %}" />
+
+        <div class="tcontent">
+        <div class="title">{{ slide.topic }}</div>
+        <div class="des">Description</div>
+        </div>
+
+      </div>
+{% endfor %}
+        </div>
+        <div class="arrows">
+          <button id="prev"><</button>
+          <button id="next">></button>
+        </div>
+        <div class="time"></div>
+      </div>
+      <div class="founder">
+        <div class="founder-glass">
+        
+          <div class="glass-bg"></div>
+          
+          <div class="glass-content"><div class="founder-title">Founder Perspective</div>
+          <div class="glass-main-content"> <div class="left">
+              <img src="{% static 'assets/Sethu.png' %}" />
+              <p>Mr. SETHU PRAVEEN</p>
+            </div>
+            <div class="right">
+              <div class="right-content">
+                <h2>Growing Through <span class="design-word">Design</span></h2>
+                <p>
+                  We did not simply become designers; we evolved into a
+                  strategic design studio defined by intent, discipline, and
+                  long-term vision. What began as individual curiosity matured
+                  into a structured practice grounded in research, clarity, and
+                  performance<span class="hide5"
+                    >. Through continuous learning and real-world
+                    execution</span
+                  ><span class="hide4"
+                    >, we developed a deep understanding of how design functions
+                    as a business asset — shaping perception, strengthening
+                    credibility, and driving meaningful engagement</span
+                  ><span class="hide3"
+                    >. To us, design is not decoration. It is a system of
+                    communication. A framework for problem-solving. A strategic
+                    instrument that enables organizations to articulate their
+                    identity with precision and confidence</span
+                  >.<span class="hide2"
+                    >Griddezign was established on this foundation. As a
+                    three-member studio, we operate with the agility of a
+                    boutique firm and the standards of a professional
+                    consultancy</span
+                  ><span class="hide1"
+                    >. Our strength lies in the convergence of diverse
+                    perspectives, analytical thinking, and refined creative
+                    execution. This collaborative structure allows us to
+                    approach each challenge with depth, objectivity, and
+                    strategic alignment</span
+                  >...<span class="read-more">Read more</span>
+                </p>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="overlay2" id="overlay2">
+                <div class="overlay2-content">
+                  <div class="content-close-model">
+                    <span class="close">&times;</span>
+                  </div>
+                  <h3>Founder’s Perspective:</h3>
+                  <h2>
+                    Growing Through <span class="design-word">Design</span>
+                  </h2>
+                  <p>
+                    We did not simply become designers; we evolved into a
+                    strategic design studio defined by intent, discipline, and
+                    long-term vision.
+                  </p>
+                  <p>
+                    What began as individual curiosity matured into a structured
+                    practice grounded in research, clarity, and performance.
+                    Through continuous learning and real-world execution, we
+                    developed a deep understanding of how design functions as a
+                    business asset — shaping perception, strengthening
+                    credibility, and driving meaningful engagement.
+                  </p>
+                  <p>
+                    To us, design is not decoration. It is a system of
+                    communication. A framework for problem-solving. A strategic
+                    instrument that enables organizations to articulate their
+                    identity with precision and confidence. Griddezign was
+                    established on this foundation.
+                  </p>
+                  <p>
+                    As a three-member studio, we operate with the agility of a
+                    boutique firm and the standards of a professional
+                    consultancy. Our strength lies in the convergence of diverse
+                    perspectives, analytical thinking, and refined creative
+                    execution. This collaborative structure allows us to
+                    approach each challenge with depth, objectivity, and
+                    strategic alignment. Our process begins with listening.
+                  </p>
+                  <p>
+                    Before any visual direction is explored, we invest in
+                    understanding the business context, market positioning,
+                    audience behavior, and organizational objectives. Insight
+                    precedes aesthetics. Strategy informs creativity.
+                  </p>
+                  <p>
+                    We prioritize clarity over trend dependency, structure over
+                    excess, and purpose over superficial appeal. While visual
+                    styles evolve, effective communication remains constant. Our
+                    work is designed not only to resonate in the present, but to
+                    retain relevance as brands scale and markets change.
+                  </p>
+                  <p>
+                    Every engagement is approached as a long-term partnership
+                    rather than a transactional service. We take responsibility
+                    for the outcomes our design influences — from brand
+                    perception and user experience to consistency across
+                    platforms and touchpoints.
+                  </p>
+                  <p>
+                    Griddezign serves startups, growing enterprises, and
+                    established organizations seeking deliberate, high-quality
+                    design solutions that align with business goals.
+                  </p>
+                  <h4 class="we-believe">We believe:</h4>
+                  <h5 class="believe">
+                    Design should communicate before it impresses.
+                  </h5>
+                  <h5 class="believe">Strategy should guide creativity.</h5>
+                  <h5 class="believe">
+                    And simplicity, when intentional, is the highest form of
+                    sophistication.
+                  </h5>
+                  <p class="slogan1">This is our <span>philosophy.</span></p>
+                  <p class="slogan2">This is our <span>standard.</span></p>
+                  <p class="slogan3">This is <span>Griddezign.</span></p>
+                </div>
+              </div>
+<div class="tech-wrapper">
+  <div class="tech-track">
+    <!-- duplicate set for seamless loop -->
+    <div class="tech ps">Ps</div>
+    <div class="tech ai">Ai</div>
+    <div class="tech ae">Ae</div>
+    <div class="tech id">Id</div>
+    <div class="tech xd">Xd</div>
+    <div class="tech figma">
+      <i class="fa-brands fa-figma"></i>
+    </div>
+    <div class="tech capcut">
+      <i class="fa-solid fa-scissors"></i>
+    </div>
+    <div class="tech davinci">DR</div>
+
+    <!-- duplicate -->
+    <div class="tech ps">Ps</div>
+    <div class="tech ai">Ai</div>
+    <div class="tech ae">Ae</div>
+    <div class="tech id">Id</div>
+    <div class="tech xd">Xd</div>
+    <div class="tech figma">
+      <i class="fa-brands fa-figma"></i>
+    </div>
+    <div class="tech capcut">
+      <i class="fa-solid fa-scissors"></i>
+    </div>
+    <div class="tech davinci">DR</div>
+  </div>
+</div>
+
+
+      <div class="review">
+        <div class="box">
+          <div class="boxblur">
+            <div class="title"><h3>Client Testimonials</h3></div>
+            <div class="box-content">
+              <div class="box-left">
+                <img src="{% static 'assets/Sethu.png' %}" class="review-img" alt="" />
+              </div>
+              <div class="box-right">
+                <div class="star">★★★★★</div>
+                <p class="user-review">
+                  The design quality and attention to detail from Griddezign is
+                  top-notch. Highly recommended.
+                </p>
+                <div class="user">
+                  <h3>Sethu Praveen</h3>
+                  <p>Designer</p>
+                </div>
+              </div>
+            </div>
+            <div class="dotsR"></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        
+/* ================= ROTATING TEXT ================= */
+const texts = [
+  "Brand identity with purpose",
+  "Interfaces that feel effortless",
+  "Creating memorable experiences",
+  "Design that communicates and converts",
+  "Bringing ideas to life through designs",
+];
+
+let textIndex = 0;
+const h3 = document.getElementById("rotating-text");
+
+if (h3) {
+  setInterval(() => {
+    textIndex = (textIndex + 1) % texts.length;
+    h3.textContent = texts[textIndex];
+  }, 3000);
+}
+
+/* ================= PROJECT DATA ================= */
+let nextDom = document.getElementById("next");
+let prevDom = document.getElementById("prev");
+let carouselDom = document.querySelector(".carousel");
+let listItemDom = document.querySelector(".carousel .list");
+let thumbnailDom = document.querySelector(".carousel .thumbnail");
+
+if (nextDom)
+  nextDom.onclick = function () {
+    showSlider("next");
+  };
+if (prevDom)
+  prevDom.onclick = function () {
+    showSlider("prev");
+  };
+
+let timeRunning = 3000;
+let timeAutoNext = 10000;
+let runTimeOut;
+let runAutoRun = setTimeout(() => {
+  nextDom.click();
+}, timeAutoNext);
+function showSlider(type) {
+  let itemSlider = document.querySelectorAll(".carousel .list .item");
+  let itemThumbnail = document.querySelectorAll(".carousel .thumbnail .titem");
+
+  if (type === "next") {
+    listItemDom.appendChild(itemSlider[0]);
+    thumbnailDom.appendChild(itemThumbnail[0]);
+    carouselDom.classList.add("next");
+  } else {
+    let positionLastItem = itemSlider.length - 1;
+    listItemDom.prepend(itemSlider[positionLastItem]);
+    thumbnailDom.prepend(itemThumbnail[positionLastItem]);
+    carouselDom.classList.add("prev");
+  }
+
+  clearTimeout(runTimeOut);
+  runTimeOut = setTimeout(() => {
+    carouselDom.classList.remove("next");
+    carouselDom.classList.remove("prev");
+  }, timeRunning);
+
+  clearTimeout(runAutoRun);
+  runAutoRun = setTimeout(() => {
+    nextDom.click();
+  }, timeAutoNext);
+}
+
+/* founder */
+
+// Select the element
+//for content div growing from right to left
+const rightContent = document.querySelector(".founder-glass .right-content");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        observer.unobserve(entry.target); // optional: animate only once
+      }
+    });
+  },
+  { threshold: 0.5 },
+);
+
+observer.observe(rightContent);
+
+//readmore
+const readMore = document.querySelector(".read-more");
+const overlay2 = document.querySelector(".overlay2");
+const closeBtn = document.querySelector(".overlay2 .close");
+
+if (readMore && overlay2 && closeBtn) {
+  readMore.addEventListener("click", () => {
+    overlay2.style.display = "flex";
+    document.body.classList.add("overlay-open"); // 🔥 lock scroll
+  });
+
+  closeBtn.addEventListener("click", () => {
+    overlay2.style.display = "none";
+    document.body.classList.remove("overlay-open"); // 🔓 unlock scroll
+  });
+
+  overlay2.addEventListener("click", (e) => {
+    if (e.target === overlay2) {
+      overlay2.style.display = "none";
+      document.body.classList.remove("overlay-open");
+    }
+  });
+}
+
+// technology scrolling button with bottom dots
+
+const track = document.querySelector(".tech-track");
+
+if (track) {
+  track.addEventListener("mouseenter", () => {
+    track.style.animationPlayState = "paused";
+  });
+
+  track.addEventListener("mouseleave", () => {
+    track.style.animationPlayState = "running";
+  });
+}
+const clientReviews = [
+  {
+    name: "Murali",
+    role: "Developer",
+    rating: 4,
+    imgSrc: "{% static 'assets/MuraliSquare.png' %}",
+    userReview:
+      "Grid services is really impressive, they offer multiple services which solve real world problems.",
+  },
+  {
+    name: "Sethu Praveen",
+    role: "UI Designer",
+    rating: 5,
+    imgSrc: "{% static 'assets/Sethu.png' %}",
+    userReview:
+      "The design quality and attention to detail from Griddezign is top-notch. Highly recommended.",
+  },
+  {
+    name: "Vicky",
+    role: "Startup Founder",
+    rating: 5,
+    imgSrc: "{% static 'assets/Vicky.png' %}",
+    userReview:
+      "Griddezign helped us shape our brand identity with clarity and strategy. Excellent experience.",
+  },
+  {
+    name: "Balaji",
+    role: "Product Manager",
+    rating: 4,
+    imgSrc: "{% static 'assets/Balaji.jpg' %}",
+    userReview:
+      "Very professional team with strong communication and design thinking skills.",
+  },
+  {
+    name: "Lakshmi",
+    role: "Marketing Lead",
+    rating: 4,
+    imgSrc: "{% static 'assets/Nirosha.jpg' %}",
+    userReview:
+      "Their designs improved our engagement and brand perception across platforms.",
+  },
+  {
+    name: "Nirosha",
+    role: "AI Developer",
+    rating: 5,
+    imgSrc: "{% static 'assets/Nirosha.jpg' %}",
+    userReview:
+      "Griddezign understands storytelling through design. Clean, purposeful, and effective.",
+  },
+  {
+    name: "Rahul",
+    role: "Business Consultant",
+    rating: 4,
+    imgSrc: "{% static 'assets/Sethu.png' %}",
+    userReview:
+      "Strategic approach to design that aligns well with business goals.",
+  },
+  {
+    name: "Mohan",
+    role: "Python Developer",
+    rating: 5,
+    imgSrc: "{% static 'assets/lokesh.jpg' %}",
+    userReview: "Working with Griddezign felt like a long-term partnership rather than a service.",
+  },
+  {
+    name: "MohanRaj",
+    role: "Tech Lead",
+    rating: 4,
+    imgSrc: "{% static 'assets/MohanRaj.jpg' %}",
+    userReview:
+      "Strong design systems and consistent execution across all deliverables.",
+  },
+  {
+    name: "Meena",
+    role: "Brand Manager",
+    rating: 5,
+    imgSrc: "{% static 'assets/Meena.jpg' %}",
+    userReview:
+      "Elegant, minimal, and impactful designs. Exactly what our brand needed.",
+  },
+];
+
+const reviewBox = document.querySelector(".box-right");
+const slider = document.querySelector(".box-content");
+const dotsContainer = document.querySelector(".dotsR");
+const img = document.querySelector(".review-img");
+
+let currentIndex = 0;
+let autoSlide;
+const intervalTime = 6000;
+let isAnimating = false;
+
+/* ---------- TEXT LIMIT ---------- */
+function maxTextLen() {
+  if (window.innerWidth <= 480) return 80;
+  if (window.innerWidth <= 768) return 120;
+  return 160;
+}
+
+function truncate(text) {
+  const max = maxTextLen();
+  return text.length > max ? text.slice(0, max) + "…" : text;
+}
+
+/* ---------- DOTS ---------- */
+clientReviews.forEach((_, i) => {
+  const dot = document.createElement("div");
+  dot.className = "dotR";
+  if (i === 0) dot.classList.add("active");
+
+  dot.onclick = () => slideTo(i);
+  dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dotR");
+
+/* ---------- SLIDE CORE ---------- */
+function slideTo(index) {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  currentIndex = index;
+  reviewBox.classList.add("fade");
+
+  setTimeout(() => {
+    const data = clientReviews[currentIndex];
+
+    document.querySelector(".star").textContent =
+      "★".repeat(data.rating) + "☆".repeat(5 - data.rating);
+
+    document.querySelector(".user-review").textContent = truncate(
+      data.userReview,
+    );
+
+    document.querySelector(".user h3").textContent = data.name;
+    document.querySelector(".user p").textContent = data.role;
+
+    /* 🔥 FORCE IMAGE ANIMATION RESET */
+    img.classList.remove("active");
+    img.src = data.imgSrc;
+    void img.offsetWidth; // <-- FORCE REFLOW
+    img.classList.add("active");
+
+    dots.forEach((d) => d.classList.remove("active"));
+    dots[currentIndex].classList.add("active");
+
+    reviewBox.classList.remove("fade");
+    isAnimating = false;
+  }, 350);
+}
+
+function next() {
+  slideTo((currentIndex + 1) % clientReviews.length);
+}
+
+function prev() {
+  slideTo((currentIndex - 1 + clientReviews.length) % clientReviews.length);
+}
+
+/* ---------- AUTOPLAY ---------- */
+function startAuto() {
+  autoSlide = setInterval(next, intervalTime);
+}
+
+function resetAuto() {
+  clearInterval(autoSlide);
+  startAuto();
+}
+
+/* ---------- SWIPE LOGIC ---------- */
+let startX = 0;
+let currentX = 0;
+let dragging = false;
+const SWIPE_DISTANCE = 80;
+
+slider.addEventListener("touchstart", (e) => {
+  startX = e.touches[0].clientX;
+  dragging = true;
+  clearInterval(autoSlide);
+});
+
+slider.addEventListener("touchmove", (e) => {
+  if (!dragging) return;
+  currentX = e.touches[0].clientX;
+});
+
+slider.addEventListener("touchend", () => {
+  if (!dragging) return;
+  const diff = currentX - startX;
+
+  if (diff > SWIPE_DISTANCE) prev();
+  else if (diff < -SWIPE_DISTANCE) next();
+
+  dragging = false;
+  resetAuto();
+});
+
+/* desktop drag */
+slider.addEventListener("mousedown", (e) => {
+  startX = e.clientX;
+  dragging = true;
+  clearInterval(autoSlide);
+});
+
+slider.addEventListener("mousemove", (e) => {
+  if (!dragging) return;
+  currentX = e.clientX;
+});
+
+slider.addEventListener("mouseup", () => {
+  if (!dragging) return;
+  const diff = currentX - startX;
+
+  if (diff > SWIPE_DISTANCE) prev();
+  else if (diff < -SWIPE_DISTANCE) next();
+
+  dragging = false;
+  resetAuto();
+});
+
+slider.addEventListener("mouseleave", () => {
+  dragging = false;
+});
+
+/* ---------- HOVER PAUSE ---------- */
+reviewBox.addEventListener("mouseenter", () => clearInterval(autoSlide));
+reviewBox.addEventListener("mouseleave", resetAuto);
+
+/* ---------- INIT ---------- */
+slideTo(0);
+startAuto();
+      </script>
+{% endblock %}
